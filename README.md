@@ -1,6 +1,6 @@
 # 🏨 HB Hotel Mapping Engine
 
-A backend system for automated hotel entity resolution — it matches hotel records from multiple suppliers against a centralized master hotel database using a hybrid of rule-based scoring and AI-powered semantic similarity.
+A full-stack system for automated hotel entity resolution — it matches hotel records from multiple suppliers against a centralized master hotel database using a hybrid of rule-based scoring and AI-powered semantic similarity, with a frontend for reviewing and managing matches.
 
 ## Why this exists
 
@@ -85,6 +85,7 @@ Manual review outcomes: **Approve** (maps to suggested master) → **Create New 
 | Layer | Tools |
 |---|---|
 | Backend | Python 3.11, FastAPI, Uvicorn, SQLAlchemy (async) |
+| Frontend | Vite, JavaScript, ESLint |
 | Database | PostgreSQL 16, PostGIS, pgvector, pg_trgm |
 | AI / Matching | Sentence Transformers, cosine similarity, RapidFuzz, rule-based scoring |
 | Background Processing | Celery, Redis |
@@ -96,7 +97,6 @@ Manual review outcomes: **Approve** (maps to suggested master) → **Create New 
 ## Project Structure
 
 ```
-backend/
 ├── app/
 │   ├── api/                # hotel_routes.py, mapping.py
 │   ├── database/           # connection.py
@@ -108,9 +108,19 @@ backend/
 │   ├── services/              # import, mapping, manual review, queue processing, etc.
 │   ├── utils/
 │   └── main.py
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── eslint.config.js
+│
 ├── scripts/
 │   ├── init.sql
 │   └── run_full_mapping.py
+│
 ├── Dockerfile / Dockerfile.db / docker-compose.yml
 ├── requirements.txt
 └── config.py
@@ -120,12 +130,14 @@ backend/
 
 ## Setup
 
+### Backend
+
 **Prerequisites:** Python 3.11, Docker Desktop, Docker Compose, Git
 
 ```bash
 # 1. Clone
-git clone <repository-url>
-cd HB-Tech---Hotel-Mapping/backend
+git clone https://github.com/ishaw015/HB_Mapping_Engine.git
+cd HB_Mapping_Engine
 
 # 2. Virtual environment
 python3.11 -m venv .venv
@@ -160,7 +172,7 @@ docker compose down            # stop
 
 The DB init script (`scripts/init.sql`) creates the `postgis`, `pg_trgm`, and `vector` extensions plus project tables. It only runs on first volume creation — if you change it later, recreate the DB volume in dev.
 
-### Run locally
+### Run backend locally
 
 ```bash
 uvicorn app.main:app --reload
@@ -171,6 +183,18 @@ uvicorn app.main:app --reload
 celery -A app.jobs.celery_app worker --loglevel=info
 # Windows dev: add --pool=solo
 ```
+
+### Frontend
+
+**Prerequisites:** Node.js, npm
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+> Update the API base URL in the frontend config/env if your backend isn't running on the default `http://localhost:8000`. Check `frontend/package.json` for the exact `build`/`preview` scripts if you need a production build.
 
 ---
 
@@ -231,10 +255,6 @@ Never commit `.env`, credentials, API keys, raw supplier datasets, or generated 
 Copyright © 2026 Hummingbird Digital Pvt Ltd. All rights reserved.
 
 This software and associated documentation are proprietary and confidential.
-
 Unauthorized copying, distribution, modification, or use of this software,
-
 in whole or in part, is strictly prohibited without prior written permission
-
 from Hummingbird Digital Pvt Ltd.
-
