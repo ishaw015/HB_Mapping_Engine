@@ -228,4 +228,13 @@ Never commit `.env`, credentials, API keys, raw supplier datasets, or generated 
 
 ## License
 
-Add the appropriate project/company license here if one has been provided. If the repository is private or company-owned, do not add a public open-source license without authorization.
+Copyright © 2026 Hummingbird Digital Pvt Ltd. All rights reserved.
+
+This software and associated documentation are proprietary and confidential.
+
+Unauthorized copying, distribution, modification, or use of this software,
+
+in whole or in part, is strictly prohibited without prior written permission
+
+from Hummingbird Digital Pvt Ltd.
+
